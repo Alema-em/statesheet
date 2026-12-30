@@ -2,21 +2,23 @@
 
 See every screen of your web app while it is loading, empty, failing, offline or full of very long text, all on one page.
 
-![A state sheet of a fraud monitoring dashboard](docs/sheet.png)
-
 It needs no mock files and no changes to your app. It records your app's real responses once, then builds each state from them.
+
+![A state sheet of a fraud monitoring dashboard](https://raw.githubusercontent.com/Alema-em/statesheet/main/docs/sheet.png)
+
+## What it found
+
+On my own fraud monitor the list says "The watch is quiet" while the alerts are still loading. Someone reviewing them would think there is nothing to check.
+
+![The alert list with data beside the same list while loading, which says The watch is quiet](https://raw.githubusercontent.com/Alema-em/statesheet/main/docs/finding.png)
 
 ## Run it
 
-You need Node 20.19 or newer.
+You need Node 20.19 or newer. With your app running:
 
 ```
-git clone https://github.com/Alema-em/statesheet
-cd statesheet
-npm install
 npx playwright install chromium
-npm run build
-node dist/cli.js http://localhost:3000
+npx statesheet http://localhost:3000
 ```
 
 Then open `.statesheet/sheet.html`. Pass several URLs to get one row for each.
@@ -56,10 +58,19 @@ Run it against a development copy of your app.
 
 ## Try it on a broken app
 
-`node test-app/server.mjs` serves a small app with planted bugs on port 4100. In a second terminal:
+Clone this repo for a small app with planted bugs:
 
 ```
-node dist/cli.js http://127.0.0.1:4100/ http://127.0.0.1:4100/products http://127.0.0.1:4100/orders http://127.0.0.1:4100/team
+git clone https://github.com/Alema-em/statesheet
+cd statesheet
+npm install
+node test-app/server.mjs
+```
+
+In a second terminal:
+
+```
+npx statesheet http://127.0.0.1:4100/ http://127.0.0.1:4100/products http://127.0.0.1:4100/orders http://127.0.0.1:4100/team
 ```
 
 ## Licence

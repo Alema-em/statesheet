@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Alema-em/statesheet.git"
+    "url": "git+https://github.com/Alema-em/statesheet.git"
   },
   "homepage": "https://github.com/Alema-em/statesheet",
   "bugs": {
@@ -24,7 +24,7 @@
     "node": ">=20.19"
   },
   "bin": {
-    "statesheet": "./dist/cli.js"
+    "statesheet": "dist/cli.js"
   },
   "files": [
     "dist",
