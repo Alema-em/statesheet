@@ -30,10 +30,9 @@ const HAS_MORE_KEYS = new Set([
   'next_page_available',
 ]);
 
-export const LONG_WORD = 'SupercalifragilisticexpialidociousUnbrokenOverflowToken';
+export const LONG_WORD = 'Wolfeschlegelsteinhausenbergerdorff';
 
-const LONG_PHRASE =
-  'of the Northern Assembly Hall, filed under the midnight ledger, with notes from the late review';
+const LONG_PHRASE = 'of the harbour office, keeper of the north gallery ledger';
 
 export function isNumericString(value: string): boolean {
   return /^-?\d+(\.\d+)?$/.test(value.trim());
@@ -55,7 +54,7 @@ export function stretchText(value: string): string {
     ? value
     : `${value} ${LONG_PHRASE} ${LONG_WORD}`;
   if (stretched.length >= 120) return stretched;
-  return `${stretched} and the remaining correspondence from the harbour office`;
+  return `${stretched} and the remaining papers from the night desk`;
 }
 
 function keyName(key: string | undefined): string {

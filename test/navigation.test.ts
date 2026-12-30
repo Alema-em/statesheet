@@ -125,7 +125,7 @@ fetch('/api/item')
     const longText = result.cells.find((cell) => cell.state === 'long-text');
     expect(normal?.pageText).toContain('Harbor lamp');
     expect(normal?.pageText).not.toContain('Loading');
-    expect(longText?.pageText).toContain('SupercalifragilisticexpialidociousUnbrokenOverflowToken');
+    expect(longText?.pageText).toContain('Wolfeschlegelsteinhausenbergerdorff');
   });
 
   it('captures a *.localhost page in all six states', async () => {

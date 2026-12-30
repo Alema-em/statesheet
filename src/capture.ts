@@ -23,6 +23,7 @@ import {
   type CellResult,
   type StateName,
 } from './types.js';
+import { renderSheetHtml } from './sheet/render.js';
 import { collectPageProbe, gotoAndWait, trackDataRequests } from './wait.js';
 
 const VIEWPORT = { width: 1280, height: 800 };
@@ -283,46 +284,6 @@ async function captureCell(
   }
 }
 
-function renderSheet(screens: { name: string; url: string }[], cells: CellResult[]): string {
-  const header = ['<th>screen</th>', ...STATES.map((state) => `<th>${state}</th>`)].join('');
-  const rows = screens
-    .map((screen) => {
-      const cols = STATES.map((state) => {
-        const cell = cells.find((item) => item.screen === screen.name && item.state === state);
-        if (!cell?.image) {
-          return `<td>${cell?.error ? escapeHtml(cell.error) : ''}</td>`;
-        }
-        return `<td><img src="${cell.image}" alt="${screen.name} ${state}"></td>`;
-      });
-      return `<tr><td>${escapeHtml(screen.name)}</td>${cols.join('')}</tr>`;
-    })
-    .join('\n');
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>statesheet</title>
-</head>
-<body>
-  <table>
-    <thead><tr>${header}</tr></thead>
-    <tbody>
-${rows}
-    </tbody>
-  </table>
-</body>
-</html>
-`;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
 function toReport(
   screens: { name: string; url: string }[],
   cells: CellResult[],
@@ -386,7 +347,16 @@ export async function runCapture(options: CaptureOptions): Promise<CaptureResult
 
   const report = toReport(screens, cells, blockedRequests);
   await writeFile(path.join(options.outDir, 'report.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
-  await writeFile(path.join(options.outDir, 'sheet.html'), renderSheet(screens, cells), 'utf8');
+  await writeFile(
+    path.join(options.outDir, 'sheet.html'),
+    await renderSheetHtml({
+      outDir: options.outDir,
+      screens,
+      cells,
+      blocked: blockedRequests,
+    }),
+    'utf8',
+  );
   return { report, cells, blockedRequests };
 }
 

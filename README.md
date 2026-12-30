@@ -1,39 +1,67 @@
 # statesheet
 
-`statesheet` opens each screen of a local web app in the states that usually break it, and screenshots every one. It needs no mock files and no changes to the app. It builds the bad states from the app's own real responses.
+See every screen of your web app while it is loading, empty, failing, offline or full of very long text, all on one page.
 
-## Run
+![A state sheet of a fraud monitoring dashboard](docs/sheet.png)
+
+It needs no mock files and no changes to your app. It records your app's real responses once, then builds each state from them.
+
+## Run it
+
+You need Node 20.19 or newer.
 
 ```
+git clone https://github.com/Alema-em/statesheet
+cd statesheet
 npm install
 npx playwright install chromium
 npm run build
-node dist/cli.js http://localhost:4100/ http://localhost:4100/orders
+node dist/cli.js http://localhost:3000
 ```
 
-Options:
+Then open `.statesheet/sheet.html`. Pass several URLs to get one row for each.
 
-- `--out <dir>` writes to a folder other than `.statesheet`
-- `--allow-post <url glob>` lets a matching write request through (repeatable)
-- `--allow-remote` allows hosts other than localhost
+| Option | What it does |
+| --- | --- |
+| `--out <dir>` | Writes somewhere other than `.statesheet` |
+| `--allow-post <glob>` | Lets a matching write request through, for apps that read data with POST |
+| `--allow-remote` | Opens pages on other hosts |
 
-Each URL is one screen. The tool captures a normal run, then loading, empty, server error, offline, and long text.
+## The states
+
+| State | What happens |
+| --- | --- |
+| Loading | Data never arrives |
+| Empty | Lists are emptied. Totals stay as recorded |
+| Server error | Every data request fails with 500 |
+| Offline | The network is cut |
+| Long text | Visible text is made very long |
 
 ## Safety
 
-- Only localhost, `127.0.0.1`, `[::1]` and `*.localhost` pages are opened unless `--allow-remote` is given. Redirects to any other host are refused before that host is requested.
-- GET, HEAD and OPTIONS requests to other hosts, such as fonts, images, scripts and APIs, load normally.
-- Every request that is not GET, HEAD or OPTIONS is blocked, including beacons, unless it matches `--allow-post`.
-- `--out` cannot be the current folder, and it cannot be a non-empty folder that statesheet did not make. An existing `.gitignore` that statesheet did not write is left alone.
-- WebSocket messages from the page are never forwarded to the server.
-- The tool never clicks, types or submits. Dialogs are dismissed, popups are closed, downloads are refused.
-- Service workers are blocked so every request can be intercepted.
-- The output folder gets a `.gitignore` containing `*`, so screenshots stay out of git.
+Run it against a development copy of your app.
 
-## Test app
+- It never clicks, types or submits.
+- It blocks every request that is not GET, HEAD or OPTIONS, unless you allow it.
+- It does not forward WebSocket messages from the page.
+- It opens pages on your own computer only, unless you pass `--allow-remote`. Fonts, images and data from other hosts still load.
+- The output folder is ignored by git. The sheet contains screenshots of your app, so check it before you share it.
+
+## Not yet
+
+- It does not find screens by itself.
+- It cannot sign in.
+- It does not mark what is broken. You look and decide.
+- Data fetched on the server is not changed.
+
+## Try it on a broken app
+
+`node test-app/server.mjs` serves a small app with planted bugs on port 4100. In a second terminal:
 
 ```
-node test-app/server.mjs
+node dist/cli.js http://127.0.0.1:4100/ http://127.0.0.1:4100/products http://127.0.0.1:4100/orders http://127.0.0.1:4100/team
 ```
 
-Then capture `http://127.0.0.1:4100/`, `/products`, `/orders` and `/team`.
+## Licence
+
+MIT

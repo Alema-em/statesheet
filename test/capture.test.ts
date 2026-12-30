@@ -95,10 +95,12 @@ describe('capture run', () => {
     expect(teamLong.scrollWidth).toBeGreaterThan(teamLong.clientWidth);
   });
 
-  it('writes a placeholder sheet and a report', async () => {
+  it('writes a self-contained sheet and a report', async () => {
     const sheet = await readFile(path.join(outDir, 'sheet.html'), 'utf8');
     expect(sheet).toContain('<table>');
-    expect(sheet).toContain('index-normal.png');
+    expect(sheet).toContain('data:image/png;base64,');
+    expect(sheet).not.toContain('src="shots/');
+    expect(sheet).not.toMatch(/\s(?:href|src)="https?:/i);
     const report = JSON.parse(await readFile(path.join(outDir, 'report.json'), 'utf8')) as {
       screens: unknown[];
       cells: unknown[];

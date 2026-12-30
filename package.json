@@ -2,8 +2,24 @@
   "name": "statesheet",
   "version": "0.1.0",
   "description": "Open local web app screens in the states that usually break them, and screenshot every one.",
+  "author": "Alema Emran",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alema-em/statesheet.git"
+  },
+  "homepage": "https://github.com/Alema-em/statesheet",
+  "bugs": {
+    "url": "https://github.com/Alema-em/statesheet/issues"
+  },
+  "keywords": [
+    "screenshots",
+    "visual-testing",
+    "playwright",
+    "ui-states",
+    "local-development"
+  ],
   "engines": {
     "node": ">=20.19"
   },
@@ -18,13 +34,19 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "test-app": "node test-app/server.mjs"
+    "test-app": "node test-app/server.mjs",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "playwright": "^1.66.1"
+    "@fontsource-variable/archivo": "^6.0.2",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
